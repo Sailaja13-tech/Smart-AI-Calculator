@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart AI Calculator Ultimate</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f4f4f4}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px}
+input,textarea,button{padding:10px;margin:5px}
+#display{width:100%;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.dark{background:#222;color:#fff}.dark .container{background:#333}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Smart AI Calculator Ultimate</h1>
+<button onclick="toggleTheme()">Dark Mode</button>
+<input id="display" readonly>
+
+<div class="grid">
+<button onclick="a('7')">7</button><button onclick="a('8')">8</button><button onclick="a('9')">9</button><button onclick="a('/')">/</button><button onclick="calc()">=</button>
+<button onclick="a('4')">4</button><button onclick="a('5')">5</button><button onclick="a('6')">6</button><button onclick="a('*')">*</button><button onclick="a('Math.sqrt(')">√</button>
+<button onclick="a('1')">1</button><button onclick="a('2')">2</button><button onclick="a('3')">3</button><button onclick="a('-')">-</button><button onclick="a('Math.PI')">π</button>
+<button onclick="a('0')">0</button><button onclick="a('.')">.</button><button onclick="a('+')">+</button><button onclick="clr()">C</button><button onclick="del()">⌫</button>
+<button onclick="a('Math.sin(')">sin</button><button onclick="a('Math.cos(')">cos</button><button onclick="a('Math.tan(')">tan</button><button onclick="a('Math.log10(')">log</button><button onclick="a('Math.log(')">ln</button>
+</div>
+
+<h2>AI Math Helper</h2>
+<textarea id="q" rows="5" style="width:100%"></textarea>
+<button onclick="solve()">Solve</button>
+<div id="ans"></div>
+</div>
+
+<script>
+const d=document.getElementById('display');
+function a(v){d.value+=v}
+function clr(){d.value=''}
+function del(){d.value=d.value.slice(0,-1)}
+function calc(){try{d.value=eval(d.value)}catch{d.value='Error'}}
+function toggleTheme(){document.body.classList.toggle('dark')}
+
+function solve(){
+let q=document.getElementById('q').value.toLowerCase();
+let out='';
+
+if(q.includes('% of')){
+ let m=q.match(/(\d+)\s*%\s*of\s*(\d+)/);
+ if(m) out=(+m[1]*+m[2])/100;
+}
+else if(q.includes('factorial')){
+ let n=parseInt(q.match(/\d+/)[0]); let f=1;
+ for(let i=2;i<=n;i++)f*=i; out='Factorial='+f;
+}
+else if(q.includes('prime')){
+ let n=parseInt(q.match(/\d+/)[0]); let p=n>1;
+ for(let i=2;i*i<=n;i++) if(n%i==0)p=false;
+ out=p?'Prime':'Not Prime';
+}
+else if(q.includes('fibonacci')){
+ let n=parseInt(q.match(/\d+/)[0]),a=0,b=1,res=[0];
+ for(let i=1;i<n;i++){res.push(b);[a,b]=[b,a+b]}
+ out=res.join(', ');
+}
+else{
+ out='Supported: Percentage, Factorial, Prime, Fibonacci. Extend further as needed.';
+}
+document.getElementById('ans').innerText=out;
+}
+</script>
+</body>
+</html>

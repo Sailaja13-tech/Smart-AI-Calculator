@@ -1,2 +1,16 @@
-# Smart-AI-Calculator
-Smart AI Calculator is a responsive web application built using HTML, CSS, and JavaScript. It features basic and scientific calculations, AI-powered math assistance, dark mode, keyboard support, and a user-friendly interface.
+Smart AI Calculator
+
+Features:
+- Basic Calculator
+- Scientific Calculator
+- Dark Mode
+- AI Math Helper
+- Factorial Calculator
+- Prime Number Checker
+- Fibonacci Generator
+- Responsive Design
+
+Technologies:
+- HTML5
+- CSS3
+- JavaScript
